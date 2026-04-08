@@ -1,0 +1,96 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: $z-dropdown;
+  background-color: $color-bg-header;
+  border-bottom: 1px solid $color-border;
+  box-shadow: $shadow-sm;
+}
+
+// Mobile: two-row layout
+.inner {
+  @include container;
+  display: grid;
+  grid-template-areas:
+    'brand actions'
+    'search search';
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: $space-2 $space-3;
+  padding-block: $space-3;
+
+  @include respond-to('md') {
+    grid-template-areas: 'brand search actions';
+    grid-template-columns: auto 1fr auto;
+    height: $header-height;
+    padding-block: 0;
+    gap: $space-4;
+  }
+}
+
+.brand {
+  grid-area: brand;
+  @include flex-start;
+  gap: $space-2;
+  min-width: 0;
+}
+
+.logo {
+  font-size: $font-size-xl;
+  line-height: 1;
+  flex-shrink: 0;
+
+  @include respond-to('md') {
+    font-size: $font-size-2xl;
+  }
+}
+
+.brandText {
+  min-width: 0;
+}
+
+.appName {
+  display: block;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  white-space: nowrap;
+
+  @include respond-to('md') {
+    font-size: $font-size-base;
+  }
+}
+
+.stats {
+  display: none;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  white-space: nowrap;
+
+  @include respond-to('sm') {
+    display: block;
+  }
+}
+
+.searchWrapper {
+  grid-area: search;
+  width: 100%;
+  min-width: 0;
+}
+
+.addBtn {
+  grid-area: actions;
+  flex-shrink: 0;
+}
+
+// Hide text label on very small screens, show icon-only button
+.addBtnLabel {
+  display: none;
+
+  @include respond-to('sm') {
+    display: inline;
+  }
+}

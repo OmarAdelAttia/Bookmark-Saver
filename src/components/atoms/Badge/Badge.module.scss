@@ -1,0 +1,71 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.badge {
+  @include flex-center;
+  display: inline-flex;
+  gap: $space-1;
+  padding: 0.2em 0.65em;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-full;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+// --- Variants ---
+.badge--default {
+  background-color: $color-neutral-100;
+  color: $color-text-secondary;
+}
+
+.badge--primary {
+  background-color: $color-primary-surface;
+  color: $color-primary-dark;
+}
+
+.badge--success {
+  background-color: $color-success-surface;
+  color: $color-success;
+}
+
+.badge--warning {
+  background-color: $color-warning-surface;
+  color: $color-warning;
+}
+
+.badge--danger {
+  background-color: $color-danger-surface;
+  color: $color-danger;
+}
+
+.badge--custom {
+  background-color: color-mix(in srgb, var(--badge-color) 12%, white);
+  color: var(--badge-color);
+}
+
+.badge--clickable {
+  cursor: pointer;
+  transition: opacity $transition-fast;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.removeBtn {
+  @include flex-center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+  margin-left: 0.1em;
+
+  &:hover {
+    opacity: 1;
+  }
+}

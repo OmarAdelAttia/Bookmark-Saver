@@ -1,0 +1,80 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.form {
+  @include flex-column;
+  gap: $space-5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+
+  @include respond-to('md') {
+    grid-template-columns: repeat(2, 1fr);
+
+    // URL, description, tags section, and favorite toggle span both columns
+    > *:nth-child(2),
+    > *:nth-child(4),
+    > *:nth-child(5),
+    > *:nth-child(6) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.tagsSection {
+  @include flex-column;
+  gap: $space-3;
+  grid-column: 1 / -1;
+}
+
+.tagInput {
+  width: 100%;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.favoriteToggle {
+  @include flex-start;
+  gap: $space-2;
+  cursor: pointer;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  user-select: none;
+  grid-column: 1 / -1;
+  padding: $space-1 0;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: $color-primary;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: $space-3;
+  padding-top: $space-4;
+  border-top: 1px solid $color-border;
+
+  // On mobile stack buttons vertically and make them full-width
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    flex-direction: column-reverse;
+
+    > * {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

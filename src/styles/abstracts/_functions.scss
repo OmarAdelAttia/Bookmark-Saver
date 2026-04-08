@@ -1,0 +1,39 @@
+// ============================================================
+// FUNCTIONS
+// ============================================================
+
+/// Convert px to rem
+/// @param {Number} $px - pixel value
+/// @param {Number} $base [16] - base font size
+@function rem($px, $base: 16) {
+  @return #{calc($px / $base)}rem;
+}
+
+/// Clamp a value between a min and max
+/// @param {Number} $val - preferred value
+/// @param {Number} $min - minimum value
+/// @param {Number} $max - maximum value
+@function fluid($min, $val, $max) {
+  @return clamp(#{$min}, #{$val}, #{$max});
+}
+
+/// Get alpha version of a color
+/// @param {Color} $color - color value
+/// @param {Number} $alpha - opacity (0-1)
+@function alpha($color, $alpha) {
+  @return rgba($color, $alpha);
+}
+
+/// Darken a color by a percentage
+/// @param {Color} $color
+/// @param {Percentage} $amount
+@function shade($color, $amount) {
+  @return mix(black, $color, $amount);
+}
+
+/// Lighten a color by a percentage
+/// @param {Color} $color
+/// @param {Percentage} $amount
+@function tint($color, $amount) {
+  @return mix(white, $color, $amount);
+}

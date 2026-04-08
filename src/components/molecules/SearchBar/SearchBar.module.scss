@@ -1,0 +1,12 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.searchBar {
+  width: 100%;
+  max-width: 480px;
+}
+
+.clearBtn {
+  padding: $space-1 !important;
+  pointer-events: all;
+}

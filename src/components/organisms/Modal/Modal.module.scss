@@ -1,0 +1,98 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  background-color: rgba($color-neutral-900, 0.5);
+  backdrop-filter: blur(4px);
+  @include flex-center;
+  align-items: flex-end; // sheet-style on mobile
+  padding: 0;
+  animation: fadeIn $transition-base;
+
+  @include respond-to('sm') {
+    align-items: center;
+    padding: $space-4;
+  }
+}
+
+.panel {
+  @include card-surface;
+  @include flex-column;
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  overflow-y: auto;
+  @include custom-scrollbar;
+  animation: slideUp $transition-slow;
+
+  // Full-width bottom sheet on mobile
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-radius: $radius-xl $radius-xl 0 0;
+
+  @include respond-to('sm') {
+    border-radius: $radius-xl;
+    max-height: 90vh;
+  }
+}
+
+// Drag handle indicator on mobile
+.panel::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 4px;
+  background-color: $color-neutral-300;
+  border-radius: $radius-full;
+  margin: $space-3 auto $space-1;
+  flex-shrink: 0;
+
+  @include respond-to('sm') {
+    display: none;
+  }
+}
+
+.header {
+  @include flex-between;
+  padding: $space-3 $space-4;
+  border-bottom: 1px solid $color-border;
+  position: sticky;
+  top: 0;
+  background-color: $color-bg-card;
+  z-index: 1;
+
+  @include respond-to('sm') {
+    padding: $space-5 $space-6;
+  }
+}
+
+.title {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+
+  @include respond-to('sm') {
+    font-size: $font-size-lg;
+  }
+}
+
+.body {
+  padding: $space-4;
+
+  @include respond-to('sm') {
+    padding: $space-6;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}

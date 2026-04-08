@@ -1,0 +1,48 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.filterWrapper {
+  display: flex;
+  flex-wrap: nowrap; // keep pills in one scrollable row on mobile
+  gap: $space-2;
+  align-items: center;
+  // Let parent container handle the overflow scroll
+}
+
+.pill {
+  @include flex-start;
+  @include focus-ring;
+  gap: $space-2;
+  padding: $space-1 $space-3;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  background-color: $color-neutral-100;
+  border: 1px solid transparent;
+  border-radius: $radius-full;
+  cursor: pointer;
+  transition:
+    background-color $transition-fast,
+    color $transition-fast,
+    border-color $transition-fast;
+  white-space: nowrap;
+  flex-shrink: 0; // prevent pill shrinking in row
+
+  &:hover {
+    background-color: $color-neutral-200;
+    color: $color-text-primary;
+  }
+}
+
+.pill--active {
+  background-color: color-mix(in srgb, var(--pill-color, #{$color-primary}) 12%, white);
+  color: var(--pill-color, #{$color-primary});
+  border-color: color-mix(in srgb, var(--pill-color, #{$color-primary}) 30%, white);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

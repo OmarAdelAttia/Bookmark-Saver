@@ -1,0 +1,59 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.wrapper {
+  @include flex-column;
+  gap: $space-1;
+  width: 100%;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.required {
+  color: $color-danger;
+}
+
+.selectWrapper {
+  position: relative;
+}
+
+.select {
+  @include input-base;
+  appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  background-color: $color-bg-card;
+}
+
+.select--error {
+  border-color: $color-danger;
+
+  &:focus {
+    border-color: $color-danger;
+    box-shadow: 0 0 0 3px rgba($color-danger, 0.12);
+  }
+}
+
+.chevron {
+  position: absolute;
+  right: $space-3;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $color-text-muted;
+  pointer-events: none;
+  font-size: $font-size-sm;
+}
+
+.error {
+  font-size: $font-size-xs;
+  color: $color-danger;
+}
+
+.hint {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}

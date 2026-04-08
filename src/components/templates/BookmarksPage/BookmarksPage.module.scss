@@ -1,0 +1,21 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.page {
+  @include flex-column;
+  min-height: 100vh;
+  background-color: $color-bg;
+}
+
+.main {
+  flex: 1;
+  padding-block: $space-4;
+
+  @include respond-to('md') {
+    padding-block: $space-6;
+  }
+}
+
+.container {
+  @include container;
+}

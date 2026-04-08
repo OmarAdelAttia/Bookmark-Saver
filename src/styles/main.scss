@@ -1,0 +1,30 @@
+// ============================================================
+// MAIN ENTRY POINT — imports all global styles
+// Component-level styles live in their own .module.scss files
+// ============================================================
+
+@use 'abstracts/variables' as *;
+@use 'abstracts/mixins' as *;
+@use 'abstracts/functions' as *;
+@use 'base/reset';
+@use 'base/typography';
+
+// --- Global utility classes ---
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.container {
+  @include container;
+}
+
+// --- Global scrollbar ---
+html {
+  @include custom-scrollbar;
+}
+
+// --- Selection color ---
+::selection {
+  background-color: rgba($color-primary, 0.15);
+  color: $color-primary-dark;
+}

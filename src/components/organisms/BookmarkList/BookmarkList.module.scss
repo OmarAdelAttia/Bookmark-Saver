@@ -1,0 +1,69 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+// --- Grid/List layouts ---
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list--grid {
+  display: grid;
+  // Single column on xs, auto-fill from sm+
+  grid-template-columns: 1fr;
+  gap: $space-3;
+
+  @include respond-to('sm') {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: $space-4;
+  }
+
+  @include respond-to('lg') {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+.list--list {
+  @include flex-column;
+  gap: $space-3;
+}
+
+// --- Empty State ---
+.empty {
+  @include flex-column;
+  @include flex-center;
+  gap: $space-4;
+  padding: $space-12 $space-4;
+  text-align: center;
+
+  @include respond-to('md') {
+    padding: $space-20 $space-4;
+  }
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  line-height: 1;
+
+  @include respond-to('md') {
+    font-size: 4rem;
+  }
+}
+
+.emptyTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+
+  @include respond-to('md') {
+    font-size: $font-size-xl;
+  }
+}
+
+.emptyText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  max-width: 320px;
+  line-height: $line-height-relaxed;
+}

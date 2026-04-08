@@ -1,0 +1,160 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.card {
+  @include card-surface;
+  @include flex-column;
+  gap: $space-3;
+  padding: $space-4 $space-4;
+  height: 100%;
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  @include respond-to('sm') {
+    padding: $space-4 $space-5;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+// List mode — column on mobile, row on md+
+.card--list {
+  height: auto;
+
+  @include respond-to('md') {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+// --- Header ---
+.cardHeader {
+  @include flex-between;
+  gap: $space-2;
+}
+
+.faviconWrapper {
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  background-color: $color-neutral-100;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.favicon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.faviconFallback {
+  font-size: $font-size-sm;
+}
+
+.categoryBadge {
+  margin-right: auto;
+  margin-left: $space-2;
+}
+
+// Actions: always visible on touch devices, fade in on hover for pointer devices
+.actions {
+  @include flex-start;
+  gap: $space-1;
+
+  // Pointer devices (mouse): hide by default, reveal on card hover
+  @media (hover: hover) and (pointer: fine) {
+    opacity: 0;
+    transition: opacity $transition-fast;
+
+    .card:hover & {
+      opacity: 1;
+    }
+  }
+
+  // Touch devices: always visible
+  @media (hover: none) {
+    opacity: 1;
+  }
+}
+
+.favoriteBtn {
+  color: $color-neutral-300;
+  font-size: $font-size-base;
+
+  &--active {
+    color: $color-warning !important;
+  }
+}
+
+.deleteBtn {
+  &:hover {
+    color: $color-danger !important;
+    background-color: $color-danger-surface !important;
+  }
+}
+
+// --- Body ---
+.cardBody {
+  @include flex-column;
+  gap: $space-1;
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  @include line-clamp(2);
+}
+
+.titleLink {
+  color: inherit;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}
+
+.domain {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  @include text-truncate;
+}
+
+.description {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  line-height: $line-height-relaxed;
+  @include line-clamp(2);
+}
+
+// --- Footer ---
+.cardFooter {
+  @include flex-between;
+  gap: $space-2;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+  flex: 1;
+  min-width: 0;
+}
+
+.time {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  white-space: nowrap;
+  flex-shrink: 0;
+}

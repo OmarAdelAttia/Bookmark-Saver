@@ -1,0 +1,106 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.button {
+  @include button-base;
+}
+
+// --- Variants ---
+.button--primary {
+  background-color: $color-primary;
+  color: #fff;
+  border-color: $color-primary;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-dark;
+    border-color: $color-primary-dark;
+  }
+}
+
+.button--secondary {
+  background-color: transparent;
+  color: $color-primary;
+  border-color: $color-primary;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-surface;
+  }
+}
+
+.button--ghost {
+  background-color: transparent;
+  color: $color-text-secondary;
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    background-color: $color-neutral-100;
+    color: $color-text-primary;
+  }
+}
+
+.button--danger {
+  background-color: $color-danger;
+  color: #fff;
+  border-color: $color-danger;
+
+  &:hover:not(:disabled) {
+    background-color: $color-danger-dark;
+    border-color: $color-danger-dark;
+  }
+}
+
+.button--icon {
+  background-color: transparent;
+  color: $color-text-secondary;
+  border-color: transparent;
+  padding: $space-2;
+  border-radius: $radius-lg;
+
+  &:hover:not(:disabled) {
+    background-color: $color-neutral-100;
+    color: $color-text-primary;
+  }
+}
+
+// --- Sizes ---
+.button--sm {
+  padding: $space-1 $space-3;
+  font-size: $font-size-xs;
+  border-radius: $radius-md;
+}
+
+.button--md {
+  padding: $space-2 $space-4;
+  font-size: $font-size-sm;
+}
+
+.button--lg {
+  padding: $space-3 $space-6;
+  font-size: $font-size-base;
+}
+
+// --- Loading ---
+.button--loading {
+  cursor: wait;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.icon {
+  @include flex-center;
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+}
